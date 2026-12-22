@@ -1,0 +1,207 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Compra de jogos",
+    "description": "Cadastre um jogo e um cliente. Use os identificadores devolvidos para criar a compra e consultar a loja."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8080",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/games": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Cadastrar jogo",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "b93e5fec-5139-465d-a8f8-3684d3149d5d"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "cents": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "example": {
+                "title": "Puzzle",
+                "cents": 1200
+              }
+            }
+          }
+        }
+      }
+    },
+    "/customers": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Cadastrar cliente",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "1bb2dce2-d6e1-404c-8bd7-76cb928c792d"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "example": "Ana",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/purchases": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Registrar compra",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                },
+                "example": "de763e66-55cb-4b28-b242-1c160374b158"
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "game": {
+                    "type": "string"
+                  },
+                  "customer": {
+                    "type": "string"
+                  }
+                }
+              },
+              "example": {
+                "game": "b93e5fec-5139-465d-a8f8-3684d3149d5d",
+                "customer": "1bb2dce2-d6e1-404c-8bd7-76cb928c792d"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/store": {
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Consultar loja",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "games": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "cents": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "customers": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "purchases": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "game": {
+                            "type": "string"
+                          },
+                          "customer": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "games": {
+                    "b93e5fec-5139-465d-a8f8-3684d3149d5d": {
+                      "title": "Puzzle",
+                      "cents": 1200
+                    }
+                  },
+                  "customers": {
+                    "1bb2dce2-d6e1-404c-8bd7-76cb928c792d": "Ana"
+                  },
+                  "purchases": {
+                    "de763e66-55cb-4b28-b242-1c160374b158": {
+                      "game": "b93e5fec-5139-465d-a8f8-3684d3149d5d",
+                      "customer": "1bb2dce2-d6e1-404c-8bd7-76cb928c792d"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
